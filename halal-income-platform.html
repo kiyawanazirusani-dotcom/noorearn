@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoorEarn — Halal Income Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --emerald: #1A6B4A;
+    --emerald-light: #2D9366;
+    --emerald-pale: #E8F5EE;
+    --gold: #C8970A;
+    --gold-light: #F0C040;
+    --cream: #FAFAF7;
+    --ink: #1A1A1A;
+    --ink-soft: #444;
+    --ink-muted: #777;
+    --white: #fff;
+    --border: #D8E8DF;
+    --radius: 16px;
+    --shadow: 0 4px 24px rgba(26,107,74,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,250,247,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Amiri', serif;
+    font-size: 1.5rem;
+    color: var(--emerald);
+    font-weight: 700;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex; gap: 0.25rem;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.4rem 0.75rem;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { background: var(--emerald-pale); color: var(--emerald); }
+  .nav-cta {
+    background: var(--emerald);
+    color: var(--white) !important;
+    border-radius: 8px;
+    padding: 0.4rem 1rem !important;
+  }
+  .nav-cta:hover { background: var(--emerald-light) !important; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 92vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 3rem 1.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(26,107,74,0.08), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--emerald-pale);
+    border: 1px solid var(--border);
+    color: var(--emerald);
+    font-size: 0.8rem; font-weight: 600;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.03em;
+  }
+  .hero-arabic {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    color: var(--emerald);
+    margin-bottom: 0.5rem;
+    direction: rtl;
+  }
+  .hero h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--ink);
+    max-width: 720px;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--emerald);
+    border-bottom: 3px solid var(--gold);
+    padding-bottom: 2px;
+  }
+  .hero-hausa {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--ink-muted);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .hero-desc {
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    color: var(--ink-soft);
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-btns {
+    display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+  }
+  .btn-primary {
+    background: var(--emerald);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: 12px;
+    font-size: 1rem; font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 16px rgba(26,107,74,0.25);
+  }
+  .btn-primary:hover { background: var(--emerald-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--emerald);
+    padding: 0.85rem 2rem;
+    border-radius: 12px;
+    font-size: 1rem; font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--emerald);
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { background: var(--emerald-pale); transform: translateY(-2px); }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--emerald);
+    color: var(--white);
+    padding: 1.25rem 1.5rem;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 1.6rem; font-weight: 700; color: var(--gold-light); }
+  .stat-label { font-size: 0.75rem; opacity: 0.85; margin-top: 0.1rem; }
+
+  /* SECTIONS */
+  section { padding: 4rem 1.5rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 600; line-height: 1.2;
+    color: var(--ink); margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--ink-soft); max-width: 560px;
+    margin-bottom: 2.5rem;
+  }
+
+  /* SERVICES GRID */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem 1.5rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .service-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-4px);
+  }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--emerald-pale);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .service-card h3 {
+    font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem;
+    color: var(--ink);
+  }
+  .service-card p { font-size: 0.88rem; color: var(--ink-muted); line-height: 1.5; }
+  .service-card .tag {
+    display: inline-block;
+    margin-top: 0.75rem;
+    background: var(--emerald-pale);
+    color: var(--emerald);
+    font-size: 0.72rem; font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  /* HOW IT WORKS */
+  .steps-row {
+    display: flex; flex-wrap: wrap; gap: 1.5rem;
+    counter-reset: step;
+  }
+  .step {
+    flex: 1 1 200px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    position: relative;
+  }
+  .step-num {
+    width: 36px; height: 36px;
+    background: var(--emerald);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .step h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .step p { font-size: 0.85rem; color: var(--ink-muted); }
+
+  /* INCOME STREAMS */
+  .income-bg { background: var(--emerald-pale); }
+  .income-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .income-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .income-card .amount {
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--emerald); margin-bottom: 0.25rem;
+  }
+  .income-card .source { font-size: 0.85rem; color: var(--ink-muted); }
+  .income-card .arabic {
+    font-family: 'Amiri', serif; font-size: 1.1rem;
+    color: var(--gold); margin-top: 0.5rem;
+    direction: rtl;
+  }
+
+  /* TESTIMONIALS */
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .testi-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .testi-stars { color: var(--gold); margin-bottom: 0.75rem; font-size: 1rem; }
+  .testi-text { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 1rem; line-height: 1.55; }
+  .testi-author { font-size: 0.82rem; font-weight: 600; color: var(--ink-muted); }
+  .testi-loc { font-size: 0.75rem; color: var(--ink-muted); }
+
+  /* HALAL PLEDGE */
+  .pledge-box {
+    background: var(--emerald);
+    color: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .pledge-box::before {
+    content: '﷽';
+    font-family: 'Amiri', serif;
+    font-size: 5rem;
+    opacity: 0.06;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .pledge-box h2 {
+    font-family: 'Amiri', serif;
+    font-size: 2rem; margin-bottom: 0.5rem;
+    direction: rtl;
+  }
+  .pledge-box p { opacity: 0.9; max-width: 560px; margin: 0 auto 1.5rem; }
+  .pledge-items {
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+    justify-content: center; margin-top: 1.5rem;
+  }
+  .pledge-item {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    font-size: 0.82rem; font-weight: 500;
+  }
+
+  /* CONTACT / CTA */
+  .cta-section {
+    background: var(--ink);
+    color: var(--white);
+    text-align: center;
+    padding: 4rem 1.5rem;
+  }
+  .cta-section h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 0.75rem; }
+  .cta-section p { opacity: 0.75; margin-bottom: 2rem; }
+  .cta-input-row {
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+    justify-content: center; max-width: 480px; margin: 0 auto;
+  }
+  .cta-input {
+    flex: 1 1 200px;
+    padding: 0.85rem 1.2rem;
+    border-radius: 10px;
+    border: none;
+    font-size: 0.95rem;
+    outline: none;
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 0.85rem 1.75rem;
+    border-radius: 10px;
+    border: none;
+    font-size: 0.95rem; font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    background: #111;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 2rem 1.5rem;
+    font-size: 0.82rem;
+  }
+  footer .footer-logo {
+    font-family: 'Amiri', serif;
+    font-size: 1.4rem;
+    color: var(--emerald-light);
+    margin-bottom: 0.75rem;
+  }
+  footer .footer-links {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    justify-content: center; margin: 0.75rem 0;
+  }
+  footer .footer-links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.2s;
+  }
+  footer .footer-links a:hover { color: var(--gold-light); }
+  footer .halal-mark {
+    display: inline-block;
+    margin-top: 0.75rem;
+    background: var(--emerald);
+    color: var(--white);
+    font-size: 0.72rem; font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+  }
+
+  /* MOBILE */
+  @media (max-width: 640px) {
+    nav { padding: 0 1rem; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    .hero { padding: 2rem 1rem 3rem; }
+    section { padding: 3rem 1rem; }
+    .pledge-box { padding: 2rem 1rem; }
+    .cta-section { padding: 3rem 1rem; }
+  }
+
+  /* SCROLL ANIMATION */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Noor<span>Earn</span></a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#income">Income</a>
+    <a href="#how">How it Works</a>
+    <a href="#contact" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">☪️ 100% Halal · Riba-Free · Shariah Compliant</div>
+  <div class="hero-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+  <h1>Earn <em>Halal Income</em><br>Online — Anywhere</h1>
+  <div class="hero-hausa">Samun kuɗi mai kyau — Halin Musulunci — A ko'ina</div>
+  <p class="hero-desc">
+    NoorEarn connects skilled Muslims with honest, riba-free work online.
+    Freelancing, teaching Quran, translation, and more — all Shariah-compliant.
+  </p>
+  <div class="hero-btns">
+    <a href="#services" class="btn-primary">Explore Services →</a>
+    <a href="#how" class="btn-outline">How It Works</a>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Halal — No Riba</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Languages: EN · HA · AR</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">$0</div>
+    <div class="stat-label">Free to Join</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">∞</div>
+    <div class="stat-label">Income Potential</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-label">What We Offer — Ayyukanmu — خدماتنا</div>
+    <h2 class="section-title">Halal Skills. Real Income.</h2>
+    <p class="section-sub">Every service here is reviewed for Shariah compliance. No gambling, no interest, no haram content.</p>
+    <div class="services-grid fade-in">
+      <div class="service-card">
+        <div class="service-icon">📖</div>
+        <h3>Quran & Tajwid Teaching</h3>
+        <p>Teach Quran recitation, Tajwid rules, or Tafsir online to students worldwide.</p>
+        <p style="font-family:'Amiri',serif;direction:rtl;font-size:0.95rem;margin-top:0.5rem;color:var(--emerald)">تعليم القرآن الكريم</p>
+        <span class="tag">Mafi Halal</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Translation Services</h3>
+        <p>Hausa ↔ English ↔ Arabic translation for documents, websites, and media.</p>
+        <p style="color:var(--ink-muted);font-size:0.82rem;margin-top:0.4rem;font-style:italic">Fassarar Turanci / Hausa / Larabci</p>
+        <span class="tag">High Demand</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✍️</div>
+        <h3>Halal Content Writing</h3>
+        <p>Write Islamic articles, blog posts, da'wah content, or educational material.</p>
+        <span class="tag">Rubuce-rubuce</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💻</div>
+        <h3>Web Design & Development</h3>
+        <p>Build websites for businesses, mosques, and Islamic organizations.</p>
+        <span class="tag">Tech Skills</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Data Entry & Admin</h3>
+        <p>Remote data entry, virtual assistant tasks, and spreadsheet work.</p>
+        <p style="color:var(--ink-muted);font-size:0.82rem;margin-top:0.4rem;font-style:italic">Aikin ofis ta intanet</p>
+        <span class="tag">Easy Start</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎓</div>
+        <h3>Online Tutoring</h3>
+        <p>Teach any subject — math, science, Arabic language, Islamic studies.</p>
+        <span class="tag">Koyarwa</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Social Media Management</h3>
+        <p>Manage halal businesses' social accounts, create content, grow audiences.</p>
+        <span class="tag">Digital</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📚</div>
+        <h3>Digital Products</h3>
+        <p>Sell e-books, Islamic course PDFs, Tajwid charts, or prayer guides.</p>
+        <p style="font-family:'Amiri',serif;direction:rtl;font-size:0.9rem;margin-top:0.4rem;color:var(--gold)">المنتجات الرقمية</p>
+        <span class="tag">Passive Income</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INCOME STREAMS -->
+<section id="income" class="income-bg">
+  <div class="section-inner">
+    <div class="section-label">Halal Income Streams — Hanyoyin Samun Kuɗi</div>
+    <h2 class="section-title">How Much Can You Earn?</h2>
+    <p class="section-sub">Estimated monthly income for active NoorEarn members.</p>
+    <div class="income-grid fade-in">
+      <div class="income-card">
+        <div class="amount">$50–$200</div>
+        <div class="source">Quran Teaching (5–10 students)</div>
+        <div class="arabic">تعليم القرآن</div>
+      </div>
+      <div class="income-card">
+        <div class="amount">$80–$300</div>
+        <div class="source">Translation Projects</div>
+        <div class="arabic">الترجمة</div>
+      </div>
+      <div class="income-card">
+        <div class="amount">$30–$150</div>
+        <div class="source">Content Writing</div>
+        <div class="arabic">كتابة المحتوى</div>
+      </div>
+      <div class="income-card">
+        <div class="amount">$100–$500</div>
+        <div class="source">Web Design Projects</div>
+        <div class="arabic">تصميم المواقع</div>
+      </div>
+      <div class="income-card">
+        <div class="amount">$20–$100</div>
+        <div class="source">Data Entry (monthly)</div>
+        <div class="arabic">إدخال البيانات</div>
+      </div>
+      <div class="income-card">
+        <div class="amount">$10–$200</div>
+        <div class="source">Digital Products (passive)</div>
+        <div class="arabic">المنتجات الرقمية</div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:1.5rem;font-size:0.82rem;color:var(--ink-muted)">
+      * Estimates vary by skill level, effort, and clients. Income grows with experience.
+    </p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-inner">
+    <div class="section-label">Yadda Ake Fara — How to Start</div>
+    <h2 class="section-title">Start Earning in 4 Steps</h2>
+    <p class="section-sub">No experience needed. Start from your phone today.</p>
+    <div class="steps-row fade-in">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Sign Up Free</h3>
+        <p>Create your free NoorEarn profile. No fees, no credit card needed.</p>
+        <p style="color:var(--ink-muted);font-size:0.8rem;margin-top:0.4rem;font-style:italic">Yin rajista kyauta</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>List Your Skills</h3>
+        <p>Add your services — Tajwid teaching, translation, writing, design, or more.</p>
+        <p style="color:var(--ink-muted);font-size:0.8rem;margin-top:0.4rem;font-style:italic">Nuna ƙwarewar ka</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Get Clients</h3>
+        <p>Clients find you through our platform or browse our service marketplace.</p>
+        <p style="color:var(--ink-muted);font-size:0.8rem;margin-top:0.4rem;font-style:italic">Samu abokan ciniki</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Earn & Withdraw</h3>
+        <p>Complete work, receive halal payment via PayPal, bank transfer, or mobile money.</p>
+        <p style="color:var(--ink-muted);font-size:0.8rem;margin-top:0.4rem;font-style:italic">Karbi kuɗin ka</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HALAL PLEDGE -->
+<section>
+  <div class="section-inner">
+    <div class="pledge-box fade-in">
+      <h2>ضماننا الشرعي</h2>
+      <p style="font-family:'Amiri',serif;font-size:1.4rem;margin-bottom:0.5rem;direction:rtl">Our Shariah Pledge — Alƙawarin Halal</p>
+      <p>Every service, transaction, and payment on NoorEarn is reviewed for Shariah compliance. We strictly prohibit riba (interest), gambling, haram content, and deception.</p>
+      <div class="pledge-items">
+        <span class="pledge-item">✓ No Riba (Interest)</span>
+        <span class="pledge-item">✓ No Gambling</span>
+        <span class="pledge-item">✓ No Haram Content</span>
+        <span class="pledge-item">✓ Honest Transactions</span>
+        <span class="pledge-item">✓ Fair Pay</span>
+        <span class="pledge-item">✓ Babu Cin Amana</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="background:#F5F5F0;">
+  <div class="section-inner">
+    <div class="section-label">Amintattu Suka Ce — What Members Say</div>
+    <h2 class="section-title">Real People. Real Income.</h2>
+    <div class="testi-grid fade-in">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I started teaching Tajwid online through NoorEarn and now I earn over $150 a month helping students in the UK and USA learn proper recitation."</p>
+        <div class="testi-author">Aisha M.</div>
+        <div class="testi-loc">Kano, Nigeria 🇳🇬</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Na fara aiki na fassara Hausa-Turanci. A wata na farko, na samu $80. Yanzu yana karuwa. Alhamdulillah!"</p>
+        <div class="testi-author">Ibrahim Y.</div>
+        <div class="testi-loc">Jigawa, Nigeria 🇳🇬</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"As a web designer, I needed a halal platform. NoorEarn gave me clients without compromising my values. Alhamdulillah for this."</p>
+        <div class="testi-author">Yusuf A.</div>
+        <div class="testi-loc">Kaduna, Nigeria 🇳🇬</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section id="contact" class="cta-section">
+  <h2>Ready to Earn Halal? — Shirya Ka?</h2>
+  <p>Join NoorEarn today. Free forever. Start from your phone.</p>
+  <div class="cta-input-row">
+    <input class="cta-input" type="email" placeholder="Your email address…">
+    <button class="btn-gold">Join Free →</button>
+  </div>
+  <p style="font-size:0.78rem;opacity:0.5;margin-top:1rem;">
+    No spam. No riba. No nonsense. · 
+    <span style="font-family:'Amiri',serif;">بإذن الله</span>
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">NoorEarn</div>
+  <div style="font-family:'Amiri',serif;font-size:1rem;direction:rtl;color:rgba(255,255,255,0.4);margin-bottom:0.5rem;">
+    نور الكسب الحلال
+  </div>
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">Services</a>
+    <a href="#">Halal Policy</a>
+    <a href="#">Contact</a>
+    <a href="#">Hausa</a>
+    <a href="#">عربي</a>
+  </div>
+  <p>© 2025 NoorEarn. All rights reserved.</p>
+  <span class="halal-mark">✓ 100% SHARIAH COMPLIANT</span>
+</footer>
+
+<script>
+  // Scroll fade-in animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Email join button
+  document.querySelector('.btn-gold').addEventListener('click', () => {
+    const input = document.querySelector('.cta-input');
+    if (input.value.includes('@')) {
+      input.value = '';
+      input.placeholder = '✓ Jazakallahu khayran! We\'ll be in touch.';
+      input.style.color = '#1A6B4A';
+    } else {
+      input.placeholder = 'Please enter a valid email…';
+      input.style.borderColor = 'red';
+    }
+  });
+</script>
+
+</body>
+</html>
